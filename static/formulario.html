@@ -1,0 +1,11 @@
+<!-- formulario.html -->
+<form id="form-rota" method="POST">
+  <label for="peso_carga">Peso da carga (kg):</label>
+  <input type="number" name="peso_carga" id="peso_carga" required>
+
+  <div id="enderecos-container"></div>
+  <button type="button" id="btn-add">Adicionar Endereço</button>
+
+  <input type="hidden" name="enderecos_json" id="enderecos_json">
+  <button type="submit">Calcular Rota</button>
+</form>

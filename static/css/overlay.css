@@ -1,80 +1,111 @@
 /* Overlay de carregamento */
 #overlay {
-display: none; /* Escondido por padrão */
-position: fixed;
-top: 0;
-left: 0;
-width: 100%;
-height: 100%;
-background: rgba(0, 0, 0, 0.6); /* fundo translúcido */
-z-index: 10000; /* acima de tudo */
-justify-content: center;
-align-items: center;
-flex-direction: column;
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* Conteúdo central */
+.overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
 }
 
 /* Texto de carregamento */
-#overlay span {
-color: #fff;
-font-size: 20px;
-margin-top: 20px;
-font-weight: bold;
+.loading-text {
+  color: #fff;
+  font-size: 20px;
+  font-weight: bold;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
 
 /* Caminhão animado */
 .truck {
-position: relative;
-width: 200px;
-height: 100px;
-animation: drive 3s linear infinite;
+  position: relative;
+  width: 150px;
+  height: 80px;
+  animation: drive 2s linear infinite alternate;
 }
 
+/* Cabina */
 .cab {
-width: 60px;
-height: 60px;
-background: orange;
-position: absolute;
-right: 0; /* cabina à direita */
-bottom: 0;
-border-radius: 10px;
+  width: 50px;
+  height: 50px;
+  background: orange;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  border-radius: 10px;
 }
 
+/* Tanque / carroceria */
 .tank {
-width: 120px;
-height: 50px;
-background: lightgray;
-position: absolute;
-right: 60px;
-bottom: 10px;
-border-radius: 25px;
+  width: 100px;
+  height: 40px;
+  background: lightgray;
+  position: absolute;
+  right: 50px;
+  bottom: 10px;
+  border-radius: 20px;
 }
 
+/* Rodas */
 .wheel {
-width: 20px;
-height: 20px;
-background: black;
-border-radius: 50%;
-position: absolute;
-bottom: -10px;
-animation: spin 1s linear infinite;
+  width: 18px;
+  height: 18px;
+  background: rgb(229, 223, 213);
+  border-radius: 50%;
+  position: absolute;
+  bottom: -9px;
+  animation: spin 1s linear infinite;
 }
 
-.wheel.left {
-left: 20px;
-}
-
-.wheel.right {
-right: 20px;
-}
+.wheel.left { left: 15px; }
+.wheel.right { right: 15px; }
 
 /* Animação das rodas */
 @keyframes spin {
-0% { transform: rotate(0deg); }
-100% { transform: rotate(360deg); }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
-/* Caminhão andando da direita para esquerda */
+/* Animação leve do caminhão */
 @keyframes drive {
-0% { transform: translateX(100%); }
-100% { transform: translateX(-100%); }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(20px); }
+}
+
+/* Fumaça saindo do fim do tanque/carreta */
+.smoke {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #ccc;
+  border-radius: 50%;
+  top: -10px;
+  left: -10px;  /* começa no final do tanque */
+  opacity: 0.7;
+  animation: smoke 1s ease-in-out infinite;
+}
+
+@keyframes smoke {
+  0% { transform: translateY(0) scale(1); opacity: 0.7; }
+  50% { transform: translateY(-15px) scale(1.5); opacity: 0.4; }
+  100% { transform: translateY(-30px) scale(2); opacity: 0; }
 }
